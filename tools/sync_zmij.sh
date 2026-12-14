@@ -81,15 +81,14 @@ None. The vendored files are byte-identical to upstream.
 
 Upstream requests (not yet filed)
 ---------------------------------
-1. \`asm\` -> \`__asm__\` in the ZMIJ_ASM macro (zmij.c). With \`-std=c11\`,
-   which is what CPython compiles with, \`asm\` is not a keyword and the
-   three ZMIJ_ASM sites fail to compile. floatium builds with gnu11, so
-   it is unaffected; CPython would not be.
-2. A to-decimal entry point in the C API: \`{sig, exp}\` for the shortest
+1. A to-decimal entry point in the C API: \`{sig, exp}\` for the shortest
    representation (the shape of zmij.c's internal to_decimal_result),
    so a dtoa-style caller can skip writing and re-reading the text.
    Optionally the same for fixed / scientific precision.
-3. \`extern "C"\` guards in zmij-c.h for inclusion from C++ TUs.
+2. \`extern "C"\` guards in zmij-c.h for inclusion from C++ TUs.
+3. Port upstream 0061090 to zmij.c: write_big's carry loop reads the
+   byte before the first digit when every kept digit is 9 (harmless
+   for the output, but MemorySanitizer reports it).
 
 Resync: tools/sync_zmij.sh
 EOV
